@@ -87,7 +87,7 @@ hostel-management-system/
 ├── .htaccess                # Apache routing, URL rewriting, and directory security
 ├── index.php                # Main entry point / Landing page
 └── README.md                # Project documentation
-
+```
 
 
 # THE APP'S WORKFLOW

@@ -1,0 +1,135 @@
+/* --- Google Font: Poppins --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- 1. CultiNet-Style Palette --- */
+:root {
+    --pure-white: #ffffff;
+    --bg-main: #f9fafb;         
+    --primary-green: #3a8b5b;   
+    --hover-green: #2f734a;     
+    --border-color: #e5e7eb;    
+    --text-dark: #111827;       
+    --text-muted: #6b7280;      
+}
+
+/* --- 2. Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- 3. Top Navigation Header --- */
+header {
+    background-color: var(--pure-white);
+    height: 70px; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Pushes Logo left, Nav right */
+    padding: 0 3rem;
+    width: 100%;
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.logo a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo a span {
+    color: var(--primary-green);
+}
+
+.top-nav {
+    display: flex;
+    gap: 1.5rem; /* Space between links */
+    align-items: center;
+}
+
+.top-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.top-nav a:hover {
+    color: var(--text-dark);
+}
+
+/* Special styling for the Log Out / Create Account links */
+.top-nav a.logout-link, .top-nav a:last-child {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* --- 4. Centered Main Content Area --- */
+.app-container {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* Centers the main block horizontally */
+    padding: 3rem 2rem;
+}
+
+main {
+    width: 100%;
+    max-width: 1000px; /* Prevents content from stretching too wide */
+}
+
+main h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+}
+
+/* --- 5. Reusable UI Components --- */
+.card {
+    background-color: var(--pure-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-green {
+    background-color: var(--primary-green);
+    color: var(--pure-white);
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease;
+}
+
+.btn-green:hover {
+    background-color: var(--hover-green);
+}
+
+/* --- 6. Footer --- */
+footer {
+    background-color: var(--pure-white);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    width: 100%;
+}

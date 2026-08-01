@@ -1,5 +1,5 @@
 <?php
-require(__DIR__ . "/../config/constants.php");
+require_once(__DIR__ . "/../config/constants.php");
 $role = isset($_SESSION["role"]) ? $_SESSION["role"] : "guest";
 ?>
 <!DOCTYPE html>
@@ -8,7 +8,7 @@ $role = isset($_SESSION["role"]) ? $_SESSION["role"] : "guest";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle?></title>
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL ?>assets/css/style.css">
 </head>
 <body>
     <header>

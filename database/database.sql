@@ -5,7 +5,7 @@ CREATE TABLE users(
     f_name VARCHAR(100) not null,
     l_name VARCHAR(100) not null,
     email VARCHAR(100) not null UNIQUE,
-    password VARCHAR(250) not null
+    password VARCHAR(250) not null,
     role ENUM("admin", "student") not null
 );
 
@@ -31,7 +31,10 @@ CREATE TABLE BOOKINGS (
 
 
 -- Sample Records
-INSERT INTO rooms (r_id, capacity, bedding_satus, rate) VALUES
+INSERT INTO users (f_name, l_name, email,password, role) VALUES ("Kweku","Thompson","kthompson50@gmail.com","$2y$10$.8G46nXI/jgyNachwHlObukw.8YYXSo0lPqrxgG5B/BZNMmSQlb9i", "admin");
+
+
+INSERT INTO rooms (r_id, capacity, bedding_status, rate) VALUES
 ('D101', 2, 'Partial', 1704.38),
 ('B102', 1, 'Needs Replacement', 1587.09),
 ('A103', 1, 'Partial', 1611.3),

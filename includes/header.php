@@ -1,6 +1,6 @@
 <?php
 require_once(__DIR__ . "/../config/constants.php");
-$role = isset($_SESSION["role"]) ? $_SESSION["role"] : "guest";
+$role = isset($_SESSION["user"]) ? $_SESSION["user"]["role"] : "guest";
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -15,7 +15,8 @@
         $role = "student"; //only students use this endpoint
         echo $action;
     }else{
-        echo "fuck off";
+        session_destroy();
+        header("Location: ".BASE_URL . ROUTE_HOME);
     }
 
     //interact with database depending on action
@@ -34,7 +35,7 @@
                 'email' => $email,
                 'role' => $role
             ];
-            header("Location: ".BASE_URL."/views/student/dashboard.php");
+            header("Location: ".BASE_URL."/views/$role/dashboard.php");
         }catch(PDOException $e){
             $msg = "";
             if(isdevmode()){
@@ -53,7 +54,7 @@
         
     }elseif($action == "login"){
         
-        $query = "SELECT u_id, password FROM users WHERE email=:em";
+        $query = "SELECT u_id, f_name, l_name, email, role, password FROM users WHERE email=:em";
         try{
             $stmt = $pdo->prepare($query);
             $stmt->execute([":em"=>$email]);
@@ -68,7 +69,7 @@
                         'email' => $user["email"],
                         'role' => $user["role"]
                     ];
-                header("Location: ". BASE_URL . "/views/student/dashboard.php");
+                header("Location: ". BASE_URL . "/views/" . $user["role"] ."/dashboard.php");
             }else{
                 flashSet("error","Invalid email or password");
                 header("Location: ".BASE_URL.ROUTE_LOGIN);

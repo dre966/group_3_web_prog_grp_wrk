@@ -53,9 +53,9 @@
         
     }elseif($action == "login"){
         
-        $query = "SELECT u_id FROM users WHERE email=:em";
+        $query = "SELECT u_id, password FROM users WHERE email=:em";
         try{
-            $stmt = $pdo->query($query);
+            $stmt = $pdo->prepare($query);
             $stmt->execute([":em"=>$email]);
             $user = $stmt->fetch();
             

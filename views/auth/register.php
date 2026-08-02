@@ -10,8 +10,6 @@ if(isset($_SESSION["user"])){
 $error = flashGet("error");
 include(INCLUDES_PATH ."/header.php");
 ?>
-include(INCLUDES_PATH ."/header.php");
-?>
 
 <!-- Form Container -->
 <div id="auth-screen">

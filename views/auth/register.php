@@ -2,7 +2,14 @@
 require_once(__DIR__ . "/../../config/constants.php");
 $pageTitle = "Register | Hostel Management System";
 $error = flashGet("error");
-
+//redirect to dashboard if user tries to navigate to register page after gaining role
+if(isset($_SESSION["user"])){
+    $role = $_SESSION["user"]["role"];
+    header("Location: ".BASE_URL."/views/$role/dashboard.php");
+}
+$error = flashGet("error");
+include(INCLUDES_PATH ."/header.php");
+?>
 include(INCLUDES_PATH ."/header.php");
 ?>
 

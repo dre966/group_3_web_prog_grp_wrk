@@ -1,6 +1,11 @@
 <?php
 require_once __DIR__ . "/../../config/constants.php";
 $pageTitle = "Login | Hostel Management System";
+//redirect to dashboard if user tries to navigate to login page after gaining role
+if(isset($_SESSION["user"])){
+    $role = $_SESSION["user"]["role"];
+    header("Location: ".BASE_URL."/views/$role/dashboard.php");
+}
 $error = flashGet("error");
 include(INCLUDES_PATH ."/header.php");
 ?>

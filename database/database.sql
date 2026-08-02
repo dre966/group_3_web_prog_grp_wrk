@@ -11,7 +11,7 @@ CREATE TABLE users(
 
 CREATE TABLE rooms(
     r_id VARCHAR(10) PRIMARY KEY,
-    capacuty INT NOT NULL,
+    capacity INT NOT NULL,
     bedding_status VARCHAR(30) NOT NULL,
     rate DECIMAL(10,2) NOT NULL
 );
@@ -31,7 +31,7 @@ CREATE TABLE BOOKINGS (
 
 
 -- Sample Records
-INSERT INTO ROOMS (Room_Number, Capacity, Bedding_Status, Monthly_Rent_Rate) VALUES
+INSERT INTO rooms (r_id, capacity, bedding_satus, rate) VALUES
 ('D101', 2, 'Partial', 1704.38),
 ('B102', 1, 'Needs Replacement', 1587.09),
 ('A103', 1, 'Partial', 1611.3),

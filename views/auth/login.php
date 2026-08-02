@@ -1,9 +1,8 @@
 <?php
-$pageTitle = "Hostel Management System";
-$error = '';
-require_once(__DIR__ . "/../../config/constants.php");
-require_once BASE_URL . "/config/db.php";
-include(BASE_URL ."/includes/header.php");
+require_once __DIR__ . "/../../config/constants.php";
+$pageTitle = "Login | Hostel Management System";
+$error = flashGet("error");
+include(INCLUDES_PATH ."/header.php");
 ?>
 
 <!-- Form Container -->
@@ -14,10 +13,10 @@ include(BASE_URL ."/includes/header.php");
          <?php if ($error): ?>
             <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
-        <form action="<?php echo BASE_URL?>controllers/AuthController.php" method="post">
+        <form action="<?php echo CONTROLLERS_URL?>/AuthController.php" method="post">
             <fieldset>
-                <legend>Username</legend>
-                <input type="text" name="user_name" id="uname" class="txt-input">
+                <legend>Email</legend>
+                <input type="email" name="email" id="uname" class="txt-input">
             </fieldset>
             <fieldset>
                 <legend>Password</legend>
@@ -27,12 +26,13 @@ include(BASE_URL ."/includes/header.php");
                 <input type="checkbox" name="remember" id="remember">
                 <label for="remember">Remember Me</label>
             </fieldset>
+            <input value="login" name="action" hidden/>
             <input type="submit" class="btn btn-primary btn-block" value="Sign In">
         </form>
-        <p id="auth-footer">Dont have an account?<a href="<?php echo BASE_URL?>views/auth/register.php"> Create One</a></p>
+        <p id="auth-footer">Dont have an account? <a href="<?php echo BASE_URL . ROUTE_REGISTER?>">Create One</a></p>
     </div>
 </div>
 
 <?php
-include(BASE_URL. "/includes/footer.php");
+include(INCLUDES_PATH. "/footer.php");
 ?>

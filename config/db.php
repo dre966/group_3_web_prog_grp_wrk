@@ -6,11 +6,21 @@ $host = isset($env["DATABASE_HOST"]) ? $env["DATABASE_HOST"] : "";
 $user = isset($env["DATABASE_USER"]) ? $env["DATABASE_USER"] : "";
 $pass = isset($env["DATABASE_PASSWORD"]) ? $env["DATABASE_PASSWORD"] : "";
 $database = isset($env["DATABASE"]) ? $env["DATABASE"] : "";
-$charset = "utfmb8";
-
+$charset = "utf8mb4";
 $devmode = isset($env["DEV_MODE"]) ? $env["DEV_MODE"] : ""; //helps us check if app is in production or development (set manually in /env file)
 
-$conn_info = "mysql:host$host;dbname:$database;charset:$charset"; // this is how PDO know this is a mysql connection
+
+//This function forces a user to login by returing them to the login page if no user info is found in the session
+function isdevmode(){
+    global $devmode;
+    if(str_contains($devmode, "development")){
+        return True;
+    }
+    else{
+        return False;
+    }
+}
+$conn_info = "mysql:host=$host;dbname=$database;charset=$charset"; // this is how PDO know this is a mysql connection
 
 //setting Options for connection
 $options = [
@@ -33,6 +43,7 @@ try{
     }else{
         echo "Failed To Determine Application Environment";
     };
+
 
 }
 

@@ -21,10 +21,10 @@
     //interact with database depending on action
     if($action == "register"){
         //prepare the query so it never gets executed raw, preventing SQLi
-        $query = "INSERT INTO users (f_name, l_name, password, role) VALUES (:fn, :ln, :pw, :rl);";
+        $query = "INSERT INTO users (f_name, l_name, email,password, role) VALUES (:fn, :ln, :em,:pw, :rl);";
         try{
             $stmt = $pdo->prepare($query);
-            $stmt->execute([":fn"=>$f_name,":ln"=>$l_name,":pw"=>$password, ":rl"=>$role]);
+            $stmt->execute([":fn"=>$f_name,":ln"=>$l_name, ":em"=>$email, ":pw"=>$hash_pass, ":rl"=>$role]);
             
             //save session info and redirect to dashboard
             $_SESSION["user"] = [
@@ -60,7 +60,7 @@
             $user = $stmt->fetch();
             
             //verify the user, save session info and move to next page
-            if($user && password_verify($user["password"], PASSWORD_DEFAULT)){
+            if($user && password_verify($password, $user["password"])){
                 $_SESSION["user"] = [
                         'id' => $user["u_id"],
                         'first_name' => $user["f_name"],

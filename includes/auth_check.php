@@ -8,7 +8,7 @@ function currentUser(): ?array {
 function requireLogin(): array {
     $user = currentUser();
     if (!$user) {
-        header("Location: " . ROUTE_LOGIN);
+        header("Location: ". BASE_URL. ROUTE_LOGIN);
         exit;
     }
     return $user;

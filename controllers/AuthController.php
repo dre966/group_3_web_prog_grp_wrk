@@ -69,6 +69,19 @@
                         'email' => $user["email"],
                         'role' => $user["role"]
                     ];
+                //remember user
+                if($remember){
+                    $params = session_get_cookie_params();
+                    setcookie(
+                        session_name(),
+                        session_id(),
+                        time() + (30 * 24 * 60 * 60), // 30 days
+                        $params["path"],
+                        $params["domain"],
+                        $params["secure"],
+                        $params["httponly"]
+                    );
+                }
                 header("Location: ". BASE_URL . "/views/" . $user["role"] ."/dashboard.php");
             }else{
                 flashSet("error","Invalid email or password");

@@ -71,7 +71,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-h1 { font-weight: 700; font-size: 1.75rem; }
+h1 { font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.75rem); }
 h2 { font-weight: 600; font-size: 1.05rem; }
 
 a { color: var(--green-deep); text-decoration: none; }
@@ -103,11 +103,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    ------------------------------------------------------------------------- */
 header {
     background-color: var(--white);
-    height: 70px;
+    min-height: 70px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding: 0 3rem;
+    gap: 0.75rem;
+    padding: 1rem 3rem;
     width: 100%;
     border-bottom: 1px solid var(--border);
 }
@@ -138,16 +140,35 @@ header {
 
 .top-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
     align-items: center;
 }
 
 .top-nav a {
+    position: relative;
     color: var(--ink-soft);
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
     transition: color 0.15s ease;
+}
+
+.top-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1.5px;
+    background: var(--green-deep);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.top-nav a:hover::after {
+    transform: scaleX(1);
 }
 
 .top-nav a:hover {
@@ -249,6 +270,12 @@ fieldset:has(input[type="checkbox"]) {
     gap: 8px;
 }
 
+fieldset:has(input[type="checkbox"]) input[type="checkbox"] {
+    accent-color: var(--green-btn);
+    width: 16px;
+    height: 16px;
+}
+
 fieldset:has(input[type="checkbox"]) label {
     margin-bottom: 0;
     display: inline;
@@ -291,6 +318,11 @@ fieldset select:focus {
     text-decoration: none;
     display: inline-block;
     text-align: center;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
 }
 
 .btn-primary {
@@ -300,6 +332,13 @@ fieldset select:focus {
 
 .btn-primary:hover {
     background: var(--green-btn-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(39, 107, 69, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
 .btn-block {
@@ -363,6 +402,13 @@ fieldset select:focus {
     padding: 2rem;
     display: flex;
     flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border);
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
 }
 
 .card h2 {
@@ -465,7 +511,14 @@ fieldset select:focus {
    ------------------------------------------------------------------------- */
 .data-table {
     width: 100%;
+    min-width: 560px;
     border-collapse: collapse;
+}
+
+/* A card holding a table gets its own horizontal scroll on narrow screens,
+   so columns never crush - no markup change needed to make this work. */
+.card:has(.data-table) {
+    overflow-x: auto;
 }
 
 .data-table th,
@@ -554,7 +607,7 @@ fieldset select:focus {
 }
 
 .landing-hero h1 {
-    font-size: 2.25rem;
+    font-size: clamp(1.6rem, 1.1rem + 2.5vw, 2.25rem);
     letter-spacing: -0.5px;
     margin-bottom: 0.75rem;
 }
@@ -577,12 +630,23 @@ fieldset select:focus {
    ------------------------------------------------------------------------- */
 @media (max-width: 640px) {
     header {
-        padding: 0 1.25rem;
+        padding: 0.75rem 1.25rem;
     }
     .app-container {
         padding: 2rem 1.25rem;
     }
     .top-nav {
-        gap: 1rem;
+        gap: 0.85rem 1rem;
+        font-size: 0.9rem;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+    .landing-actions {
+        flex-direction: column;
+    }
+    .actions-cell {
+        flex-direction: column;
+        align-items: stretch;
     }
 }

@@ -57,7 +57,7 @@
             </div>
 
             <div class="card-action">
-                <a href="<?= BASE_URL ?>/views/student/payment.php" class="btn btn-primary">Upload Receipt / Pay</a>
+                <a href="<?= BASE_URL ?>/views/student/pay-fee.php" class="btn btn-primary">Upload Receipt</a>
             </div>
         </div>
         </div>

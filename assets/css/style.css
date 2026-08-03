@@ -470,7 +470,7 @@ fieldset select:focus {
 
 .data-table th,
 .data-table td {
-    text-align: right;
+    text-align: left;
     padding: 0.85rem 0.75rem;
     font-size: 0.9rem;
 }
@@ -499,6 +499,43 @@ fieldset select:focus {
     align-items: center;
 }
 
+/* Search / sort bar above a table or card grid */
+.table-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-filters label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-2);
+}
+
+.table-filters input[type="text"],
+.table-filters select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-family: var(--font);
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.table-filters input[type="text"]:focus,
+.table-filters select:focus {
+    outline: none;
+    border-color: var(--green);
+}
+
 .inline-form {
     display: inline-block;
 }
@@ -506,6 +543,33 @@ fieldset select:focus {
 .btn-small {
     padding: 6px 12px;
     font-size: 0.8rem;
+}
+
+/* -------------------------------------------------------------------------
+   11c. LANDING PAGE  (real selectors: .landing-hero, .landing-actions)
+   ------------------------------------------------------------------------- */
+.landing-hero {
+    text-align: center;
+    padding: 2rem 0 3rem;
+}
+
+.landing-hero h1 {
+    font-size: 2.25rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.75rem;
+}
+
+.landing-hero > p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 1.75rem;
+}
+
+.landing-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
 }
 
 /* -------------------------------------------------------------------------

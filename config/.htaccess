@@ -1,0 +1,3 @@
+# Nothing in here is a real entrypoint - it's only ever require()'d
+# by other PHP files, never requested directly by the browser
+Require all denied

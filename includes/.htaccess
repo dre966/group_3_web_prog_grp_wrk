@@ -1,0 +1,2 @@
+# Same story as config/ - only ever include()'d, never a direct URL target
+Require all denied

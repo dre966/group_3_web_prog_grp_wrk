@@ -1,0 +1,8 @@
+# Stop Apache from listing folder contents when there's no index file
+Options -Indexes
+
+# Block direct access to file types that should never be served raw,
+# even if one of them accidentally ends up uploaded
+<FilesMatch "\.(env|sql|md|neon|sh|lock|json|zip)$">
+    Require all denied
+</FilesMatch>

@@ -460,6 +460,55 @@ fieldset select:focus {
 }
 
 /* -------------------------------------------------------------------------
+   11b. ADMIN DATA TABLES  (real selectors: .data-table, .actions-cell,
+        .btn-small, .inline-form — used by manage-rooms/students/bookings)
+   ------------------------------------------------------------------------- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    text-align: right;
+    padding: 0.85rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+.data-table th {
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.inline-form {
+    display: inline-block;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+/* -------------------------------------------------------------------------
    12. RESPONSIVE
    ------------------------------------------------------------------------- */
 @media (max-width: 640px) {

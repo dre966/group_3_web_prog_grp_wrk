@@ -29,6 +29,19 @@ CREATE TABLE BOOKINGS (
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+CREATE TABLE payments (
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    u_id INT NOT NULL,
+    r_id VARCHAR(10) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    receipt_path VARCHAR(255) NOT NULL,
+    status ENUM("pending", "confirmed", "rejected") NOT NULL DEFAULT "pending",
+    submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (u_id) REFERENCES users(u_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (r_id) REFERENCES rooms(r_id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
 
 -- Sample Records
 INSERT INTO users (f_name, l_name, email,password, role) VALUES ("Kweku","Thompson","kthompson50@gmail.com","$2y$10$.8G46nXI/jgyNachwHlObukw.8YYXSo0lPqrxgG5B/BZNMmSQlb9i", "admin");

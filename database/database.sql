@@ -17,7 +17,7 @@ CREATE TABLE rooms(
 );
 
 
-CREATE TABLE BOOKINGS (
+CREATE TABLE bookings (
     booking_id INT PRIMARY KEY AUTO_INCREMENT,
     u_id INT NOT NULL,
     r_id VARCHAR(10) NOT NULL,
